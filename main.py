@@ -10,6 +10,7 @@ import os
 
 WORD = "Panicpromoter"
 MAX_CHARS = 30
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def render():
@@ -21,10 +22,10 @@ def render():
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(render())
-    with open("/output/entry.txt", encoding="utf-8") as f:
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
         if f.read() != WORD:
             raise ValueError("entry.txt round-trip mismatch")
 
